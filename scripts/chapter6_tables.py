@@ -1,5 +1,11 @@
 """Contents of Tables 7 to 19 of Chapter 6 from the evaluation outputs.
 
+The key "6.5" holds the derived figures that Section 6.5 states (calls per
+result, factors between the architectures, cached share, cost per result,
+RAG against baseline, latency factors; open item 338). The keys "41" and "42"
+hold Tables 41 and 42 of Appendix F from ``results/siwc_metrics`` (open item
+343).
+
 Reads the CSV files that ``metrics/`` wrote to ``results/main_v2_metrics``
 (``compute_metrics.py``, ``result_fields.py``, ``cost_latency.py``), the
 result files of ``results/main_v2`` (Tables 7 and 8), the pilot subset, and the
@@ -25,7 +31,7 @@ no import from the grading code.
 Usage:
     python scripts/chapter6_tables.py [--metrics-dir results/main_v2_metrics] \\
         [--results-dir results/main_v2] [--pilot-subset data/pilot_subset.csv] \\
-        [--coding-dir results/main_v2/coding_qwen] \\
+        [--coding-dir results/main_v2/coding_qwen] [--siwc-dir results/siwc_metrics] \\
         [--out results/main_v2_metrics/chapter6_tables.json]
 """
 from __future__ import annotations
@@ -154,7 +160,8 @@ def coding_tables(coding_dir: str) -> dict:
 
 
 def build(metrics_dir: str, results_dir: str, pilot_subset: str,
-          coding_dir: str = "results/main_v2/coding_qwen") -> dict:
+          coding_dir: str = "results/main_v2/coding_qwen",
+          siwc_dir: str = "results/siwc_metrics") -> dict:
     """Rows of every table, keyed by the table number."""
     m_dir = Path(metrics_dir)
     S = pd.read_csv(m_dir / "bootstrap_statistics.csv")
@@ -313,6 +320,8 @@ def build(metrics_dir: str, results_dir: str, pilot_subset: str,
     T["18_check"] = {"parts_exceed": int(cl["n_results_parts_exceed_prompt_tokens"].sum()),
                      "total_low": round(float(cl["cost_usd_low"].sum()), 2),
                      "total_high": round(float(cl["cost_usd_high"].sum()), 2)}
+    T["6.5"] = section65_figures(cl)  # open item 338
+    T.update(siwc_tables(siwc_dir))  # Tables 41 and 42, open item 343
 
     cp = pd.read_csv(m_dir / "cost_by_provider.csv")  # Table 19
     T["19"] = [[r.provider, cost_range(r.computed_cost_usd_low, r.computed_cost_usd_high),
@@ -320,6 +329,106 @@ def build(metrics_dir: str, results_dir: str, pilot_subset: str,
                 f"{r.billed_cost_usd:.2f}", d2(r.difference_usd_low_bound),
                 d2(r.difference_usd_high_bound)] for r in cp.itertuples()]
     return T
+
+
+SIWC_SERIES = [("single_pass_gpt_5_6_luna", "GPT-5.6 Luna, API"),
+               ("single_pass_gpt_5_6_luna_siwc", "GPT-5.6 Luna, Sign in with ChatGPT"),
+               ("single_pass_gpt_6_astra_siwc", "GPT-6 Astra, Sign in with ChatGPT")]
+SIWC_PAIRS = [("single_pass_gpt_5_6_luna_siwc", "single_pass_gpt_5_6_luna"),       # route
+              ("single_pass_gpt_6_astra_siwc", "single_pass_gpt_5_6_luna_siwc")]  # model
+
+
+def siwc_tables(siwc_dir: str) -> dict:
+    """Tables 41 and 42 of Appendix F (Section 6.6; open item 343, where they
+    were Tables 20 and 21) from ``results/siwc_metrics``, which
+    ``metrics/siwc_comparison.py`` writes. Empty if the folder is missing."""
+    d = Path(siwc_dir)
+    if not (d / "siwc_statistics.csv").exists():
+        return {}
+    S = pd.read_csv(d / "siwc_statistics.csv").set_index(["condition_id", "statistic"])
+    D = pd.read_csv(d / "siwc_differences.csv").set_index(["condition_a", "condition_b", "statistic"])
+    t41 = []
+    for cid, label in SIWC_SERIES:
+        r = S.loc[cid]
+        t41.append([label, str(int(r.loc["ICC_agreement"].n_essays)),
+                    interval(r.loc["ICC_agreement"]), interval(r.loc["QWK"]),
+                    interval(r.loc["MAE"]), interval(r.loc["CohensKappa_criteria"]),
+                    interval(r.loc["ICC_intra_rater"], f3)])
+    t42 = []
+    for st in ("ICC_agreement", "QWK", "MAE", "CohensKappa_criteria", "ICC_intra_rater"):
+        fmt = d2 if st == "MAE" else d3
+        t42.append([STAT_LABEL[st]] + [interval(D.loc[(a, b, st)], fmt) for a, b in SIWC_PAIRS])
+    k = S.xs("CohensKappa_criteria", level="statistic")
+    shift = (k["bootstrap_mean"] - k["estimate"]).loc[[c for c, _ in SIWC_SERIES]]
+    return {"41": t41, "42": t42,
+            "41_kshift": [round(float(shift.min()), 3), round(float(shift.max()), 3)]}
+
+
+def section65_figures(cl: pd.DataFrame) -> dict:
+    """Derived figures that Section 6.5 states, from ``cost_latency.csv``
+    (open item 338). Factors compare conditions of the same model and the
+    same retrieval setting, per result. Cost factors and costs per result are
+    given for the lower and the upper bound of the cost. Shares of cached
+    input relate cached tokens to all input tokens (uncached, cached and
+    cache-write)."""
+    cl = cl.copy()
+    cl["input"] = cl["uncached_input_tokens"] + cl["cached_input_tokens"] + cl["cache_write_tokens"]
+    cell = {(r.model, r.architecture, bool(r.rag_enabled)): r for r in cl.itertuples()}
+
+    def ratio(m, rag, a, b, col):
+        x, y = cell.get((m, a, rag)), cell.get((m, b, rag))
+        if x is None or y is None:
+            return None
+        return (getattr(y, col) / y.n_results) / (getattr(x, col) / x.n_results)
+
+    out: dict = {"n_results": int(cl["n_results"].sum()),
+                 "total_cost_usd": [round(float(cl["cost_usd_low"].sum()), 2),
+                                    round(float(cl["cost_usd_high"].sum()), 2)],
+                 "calls_with_client_retries": int(cl["n_calls_with_client_retries"].sum())}
+    calls = {}
+    for a in AO:
+        for label, sel in (("baselines", ~cl["rag_enabled"].astype(bool)), ("all", cl["rag_enabled"] == cl["rag_enabled"])):
+            g = cl[(cl["architecture"] == a) & sel]
+            calls[f"{ARCH[a]}, {label}"] = round(float(g["n_calls"].sum() / g["n_results"].sum()), 2)
+    out["calls_per_result"] = calls
+    factors = []
+    for m in ORDER:
+        for rag in (False, True):
+            if (m, "single_pass", rag) not in cell:
+                continue
+            for a, b in (("single_pass", "criterion_by_criterion"),
+                         ("criterion_by_criterion", "multi_agent"),
+                         ("single_pass", "multi_agent")):
+                if (m, b, rag) not in cell:
+                    continue
+                f = {"model": NAMES[m], "rag": rag, "from": ARCH[a], "to": ARCH[b]}
+                for col, key in (("input", "input"), ("output_tokens", "output"),
+                                 ("cost_usd_low", "cost_low"), ("cost_usd_high", "cost_high")):
+                    f[key] = round(ratio(m, rag, a, b, col), 2)
+                x, y = cell[(m, a, rag)], cell[(m, b, rag)]
+                f["latency_per_call"] = round(float(x.median_latency_s / y.median_latency_s), 2)
+                factors.append(f)
+    out["factors"] = factors
+    per = []
+    for r in cl.itertuples():
+        per.append({"model": NAMES[r.model], "architecture": ARCH[r.architecture],
+                    "rag": bool(r.rag_enabled),
+                    "cost_per_result_us_cents": [round(100 * r.cost_usd_low / r.n_results, 3),
+                                                 round(100 * r.cost_usd_high / r.n_results, 3)],
+                    "cached_input_share_pct": round(100 * r.cached_input_tokens / r.input, 1),
+                    "median_latency_s": round(float(r.median_latency_s), 1)})
+    out["per_condition"] = sorted(per, key=lambda d: (ORDER.index(next(k for k, v in NAMES.items() if v == d["model"])),
+                                                     AO.index(next(k for k, v in ARCH.items() if v == d["architecture"])), d["rag"]))
+    rag_vs = []
+    for m in ORDER:
+        for a in AO:
+            if (m, a, True) in cell and (m, a, False) in cell:
+                x, y = cell[(m, a, False)], cell[(m, a, True)]
+                rag_vs.append({"model": NAMES[m], "architecture": ARCH[a],
+                               "total_cost_ratio": round(float(y.cost_usd_low / x.cost_usd_low), 3),
+                               "cost_per_result_change_pct": round(100 * ((y.cost_usd_low / y.n_results) / (x.cost_usd_low / x.n_results) - 1), 1)})
+    out["rag_against_baseline"] = rag_vs
+    return out
 
 
 def cm_prices(model: str) -> dict:
@@ -334,9 +443,11 @@ def main() -> None:
     p.add_argument("--results-dir", default="results/main_v2")
     p.add_argument("--pilot-subset", default="data/pilot_subset.csv")
     p.add_argument("--coding-dir", default="results/main_v2/coding_qwen")
+    p.add_argument("--siwc-dir", default="results/siwc_metrics")
     p.add_argument("--out", default="results/main_v2_metrics/chapter6_tables.json")
     args = p.parse_args()
-    tables = build(args.metrics_dir, args.results_dir, args.pilot_subset, args.coding_dir)
+    tables = build(args.metrics_dir, args.results_dir, args.pilot_subset, args.coding_dir,
+                   args.siwc_dir)
     Path(args.out).write_text(json.dumps(tables, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"wrote {args.out} ({sum(1 for k in tables if k.isdigit())} tables)")
 

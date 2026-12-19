@@ -75,3 +75,52 @@ def test_coding_tables(tmp_path):
     assert l_row == ["L", "0", "22", "21", "1 (0.00)", "19.8% [20%]", "yes", "98.5% (0.00)", "–"]
     assert w_row == ["W", "1", "57", "0", "0 (–)", "5.1% [10%]", "no", "99.5% (0.80)", "1 of 5"]
     assert out["15_check"]["codes_accepted"] == codes
+
+
+def test_section65_figures():
+    """Derived figures of Section 6.5 (open item 338) on synthetic rows."""
+    m = "google/gemma-4-31B-it"
+    rows = []
+    for arch, calls, inp, out, cost, lat in (("single_pass", 10, 100, 10, 1.0, 20.0),
+                                             ("criterion_by_criterion", 80, 700, 20, 4.0, 5.0),
+                                             ("multi_agent", 240, 2100, 60, 12.0, 4.0)):
+        rows.append({"condition_id": arch, "model": m, "architecture": arch, "rag_enabled": False,
+                     "n_results": 10, "n_calls": calls, "n_calls_with_client_retries": 1,
+                     "uncached_input_tokens": inp // 2, "cached_input_tokens": inp // 2,
+                     "cache_write_tokens": 0, "output_tokens": out, "cost_usd_low": cost,
+                     "cost_usd_high": cost, "median_latency_s": lat})
+    rows.append(dict(rows[0], condition_id="single_pass_rag", rag_enabled=True, n_results=5,
+                     n_calls=5, cost_usd_low=0.55, cost_usd_high=0.55))
+    f = ct.section65_figures(pd.DataFrame(rows))
+    assert f["n_results"] == 35 and f["calls_with_client_retries"] == 4
+    assert f["calls_per_result"]["criterion-by-criterion, baselines"] == 8.0
+    sp_cbc = next(x for x in f["factors"] if x["from"] == "single-pass" and x["to"] == "criterion-by-criterion")
+    assert (sp_cbc["input"], sp_cbc["output"], sp_cbc["cost_low"], sp_cbc["latency_per_call"]) == (7.0, 2.0, 4.0, 4.0)
+    sp = next(x for x in f["per_condition"] if x["architecture"] == "single-pass" and not x["rag"])
+    assert sp["cost_per_result_us_cents"] == [10.0, 10.0] and sp["cached_input_share_pct"] == 50.0
+    assert f["rag_against_baseline"][0]["cost_per_result_change_pct"] == 10.0
+
+
+def test_siwc_tables(tmp_path):
+    """Tables 41 and 42 (open item 343) on synthetic statistics; no result files."""
+    stats = ("ICC_agreement", "QWK", "MAE", "CohensKappa_criteria", "ICC_intra_rater")
+    rows = []
+    for i, (cid, _) in enumerate(ct.SIWC_SERIES):
+        for st in stats:
+            rows.append({"n_essays": 135, "condition_id": cid, "statistic": st,
+                         "estimate": 0.5 + i / 10, "ci_low": 0.4, "ci_high": 0.6,
+                         "bootstrap_mean": 0.5 + i / 10 - (0.01 if st == "CohensKappa_criteria" else 0),
+                         "n_undefined": 0})
+    pd.DataFrame(rows).to_csv(tmp_path / "siwc_statistics.csv", index=False)
+    diffs = [{"n_essays": 135, "condition_a": a, "condition_b": b, "statistic": st,
+              "estimate": -0.0123, "ci_low": -0.05, "ci_high": 0.02, "bootstrap_mean": 0,
+              "n_undefined": 0, "excludes_zero": False}
+             for a, b in ct.SIWC_PAIRS for st in stats]
+    pd.DataFrame(diffs).to_csv(tmp_path / "siwc_differences.csv", index=False)
+    t = ct.siwc_tables(str(tmp_path))
+    assert [r[0] for r in t["41"]] == [label for _, label in ct.SIWC_SERIES]
+    assert t["41"][1][2] == "0.60 [0.40, 0.60]" and t["41"][0][6] == "0.500 [0.400, 0.600]"
+    assert t["42"][0] == ["ICC(A,1)", "−0.012 [−0.050, +0.020]", "−0.012 [−0.050, +0.020]"]
+    assert t["42"][2][1] == "−0.01 [−0.05, +0.02]"  # MAE with two decimals
+    assert t["41_kshift"] == [-0.01, -0.01]
+    assert ct.siwc_tables(str(tmp_path / "missing")) == {}

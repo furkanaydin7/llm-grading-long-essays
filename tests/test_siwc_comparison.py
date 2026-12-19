@@ -115,3 +115,39 @@ def test_token_table_sums_per_condition(tree):
 
 def bs_stats():
     return sc.bs.STATISTICS
+
+
+def _usage_tree(root: Path, images_differ: bool = False) -> list[str]:
+    """Two submissions, two repetitions; the second submission has one image."""
+    dirs = []
+    for cid, extra, reasoning in ((sc.API_LUNA, 0, 0), (sc.SIWC_LUNA, 3, 0), (sc.SIWC_ASTRA, 3, 40)):
+        d = root / cid
+        d.mkdir(parents=True)
+        dirs.append(str(d))
+        for essay, n_img in (("e1", 0), ("e2", 1)):
+            if images_differ and cid == sc.SIWC_ASTRA:
+                n_img = 0
+            for rep in (1, 2):
+                (d / f"{essay}__rep0{rep}.json").write_text(json.dumps({
+                    "condition_id": cid, "essay_id": essay, "repetition": rep,
+                    "provenance": {"image_hashes": ["h"] * n_img},
+                    "usage": {"prompt_tokens": 1000 + (extra * rep if n_img else 0),
+                              "reasoning_tokens": reasoning * rep}}), encoding="utf-8")
+    return dirs
+
+
+def test_token_matching_and_summary(tmp_path):
+    wide = sc.token_matching(_usage_tree(tmp_path))
+    assert len(wide) == 4 and set(wide["n_images"]) == {0, 1}
+    s = sc.token_summary(wide)
+    assert s["without_images_equal_in_all_three"] == 2
+    assert (s["submissions_with_images"], s["with_images_siwc_minus_api_min"],
+            s["with_images_siwc_minus_api_max"], s["siwc_minus_api_total"]) == (1, 3, 6, 9)
+    assert s["luna_siwc_equals_astra"] == 4
+    assert (s["reasoning_luna_api_or_siwc_nonzero"], s["reasoning_astra_nonzero"],
+            s["reasoning_astra_max"]) == (0, 4, 80)
+
+
+def test_token_matching_raises_if_images_differ(tmp_path):
+    with pytest.raises(ValueError, match="number of images differs"):
+        sc.token_matching(_usage_tree(tmp_path, images_differ=True))

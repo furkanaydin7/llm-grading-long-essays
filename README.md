@@ -27,18 +27,28 @@ do not import from each other.
 
 ## Origin of this copy
 
-This repository is a copy without history of the tag `analysis-freeze-v1`
-(commit `da6b81e`) of the private development repository. In that repository,
-the GitHub release "Thesis submission (analysis-freeze-v1)" fixes the state at
-submission. The commits of this public repository therefore carry later dates
-than the submitted state.
+The branch `main` of this repository is a copy without history of the tag
+`analysis-freeze-v2` (commit `828a6ac`) of the private development repository.
+In that repository, the GitHub release "Thesis submission (analysis-freeze-v2)"
+fixes the state at submission. The first commit of this repository copied the
+earlier tag `analysis-freeze-v1` (commit `da6b81e`). The second commit added
+the scripts that reproduce the figures of Section 6.5, Tables 41 and 42,
+Appendix I and the factual check of rationales. The development repository
+added these scripts after `analysis-freeze-v1`. The commits of this public
+repository carry later dates than the submitted state.
 
 The evaluated main runs were made under the tag `experiment-freeze-v2`
 (commit `cb5c86d`). The grading code, the configuration files and the rubrics
 are identical at both tags. The analysis code changed after the main runs,
-and `analysis-freeze-v1` fixes the version that produced the reported results.
+and `analysis-freeze-v2` fixes the version that produced or reproduces the
+reported results.
+
 The supplementary runs through Sign in with ChatGPT (Section 6.6 of the
-thesis) used a separate adapter on a branch that is not part of this copy.
+thesis) used a separate adapter on the branch `feature/siwc-adapter` of the
+development repository. That branch was never merged. The branch
+`siwc-freeze-v2` of this repository is a copy without history of its tag
+`siwc-freeze-v2` (commit `f2c6390`) and has its own README. The results of
+these runs are evaluated with `metrics/siwc_comparison.py` on `main`.
 
 ## What is not included
 

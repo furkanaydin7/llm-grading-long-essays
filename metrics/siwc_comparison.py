@@ -33,6 +33,10 @@ Outputs in the output directory:
     siwc_statistics.csv    estimates with 95 % percentile intervals
     siwc_differences.csv   the two differences with intervals
     siwc_tokens.csv        token counts per condition
+    siwc_token_matching.csv  input and reasoning tokens per grading, matched
+                           by submission and repetition, with the number of
+                           images (open item 339); with --tokens-only, only
+                           this file is written and grades_csv may be omitted
 """
 from __future__ import annotations
 
@@ -113,23 +117,86 @@ def token_table(dirs) -> pd.DataFrame:
     return table.sort_values("condition_id", key=lambda s: s.map(order)).reset_index(drop=True)
 
 
+def token_matching(dirs) -> pd.DataFrame:
+    """Input and reasoning tokens per grading of the three conditions, matched
+    by submission and repetition, with the number of attached images (open
+    item 339). Columns per condition: ``prompt_tokens__<condition_id>`` and
+    ``reasoning_tokens__<condition_id>``."""
+    rows = []
+    for d in dirs:
+        for path in sorted(Path(d).glob("**/*.json")):
+            data = json.loads(path.read_text(encoding="utf-8"))
+            cid = data.get("condition_id")
+            if cid not in CONDITIONS:
+                continue
+            usage = data.get("usage") or {}
+            images = (data.get("provenance") or {}).get("image_hashes") or []
+            rows.append({"essay_id": data["essay_id"], "repetition": data["repetition"],
+                         "condition_id": cid, "n_images": len(images),
+                         "prompt_tokens": usage.get("prompt_tokens") or 0,
+                         "reasoning_tokens": usage.get("reasoning_tokens") or 0})
+    df = pd.DataFrame(rows)
+    images = df.groupby(["essay_id", "repetition"])["n_images"].agg(["min", "max"])
+    if (images["min"] != images["max"]).any():
+        raise ValueError("the number of images differs between the conditions of a grading")
+    wide = df.pivot_table(index=["essay_id", "repetition"], columns="condition_id",
+                          values=["prompt_tokens", "reasoning_tokens"], aggfunc="first")
+    wide.columns = [f"{v}__{c}" for v, c in wide.columns]
+    wide = wide.join(images["max"].rename("n_images")).reset_index()
+    return wide
+
+
+def token_summary(wide: pd.DataFrame) -> dict:
+    """Figures of Appendix I on the tokens of the three series."""
+    api, luna, astra = CONDITIONS
+    p = {c: wide[f"prompt_tokens__{c}"] for c in CONDITIONS}
+    with_img = wide["n_images"] > 0
+    diff = p[luna] - p[api]
+    r_astra = wide[f"reasoning_tokens__{astra}"]
+    return {
+        "gradings": len(wide),
+        "gradings_without_images": int((~with_img).sum()),
+        "without_images_equal_in_all_three": int(((p[api] == p[luna]) & (p[luna] == p[astra]) & ~with_img).sum()),
+        "gradings_with_images": int(with_img.sum()),
+        "submissions_with_images": int(wide.loc[with_img, "essay_id"].nunique()),
+        "with_images_siwc_minus_api_min": int(diff[with_img].min()),
+        "with_images_siwc_minus_api_max": int(diff[with_img].max()),
+        "siwc_minus_api_total": int(diff.sum()),
+        "luna_siwc_equals_astra": int((p[luna] == p[astra]).sum()),
+        "reasoning_luna_api_or_siwc_nonzero": int(((wide[f"reasoning_tokens__{api}"] > 0)
+                                                   | (wide[f"reasoning_tokens__{luna}"] > 0)).sum()),
+        "reasoning_astra_nonzero": int((r_astra > 0).sum()),
+        "reasoning_astra_max": int(r_astra.max()),
+    }
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("api_dir", help="results/main_v2/single_pass_gpt_5_6_luna")
     p.add_argument("siwc_dir", help="results/siwc/siwc_single_pass of the SIWC clone")
-    p.add_argument("grades_csv", help="grades/grades_long.csv of the dataset")
+    p.add_argument("grades_csv", nargs="?", help="grades/grades_long.csv of the dataset")
     p.add_argument("--corpus", default="data/corpus_included.csv")
     p.add_argument("--rubric-dir", default="rubric")
     p.add_argument("--resamples", type=int, default=bs.N_RESAMPLES)
     p.add_argument("--seed", type=int, default=bs.SEED)
     p.add_argument("--out-dir", default="results/siwc_metrics")
+    p.add_argument("--tokens-only", action="store_true",
+                   help="write only siwc_token_matching.csv, without the bootstrap (open item 339)")
     args = p.parse_args()
+
+    out_dir = Path(args.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    wide = token_matching([args.api_dir, args.siwc_dir])
+    wide.to_csv(out_dir / "siwc_token_matching.csv", index=False)
+    print("siwc_token_matching |", json.dumps(token_summary(wide)), flush=True)
+    if args.tokens_only:
+        return
+    if args.grades_csv is None:
+        p.error("grades_csv is required unless --tokens-only is given")
 
     results = load(args.api_dir, args.siwc_dir)
     sets.check_columns(results)
     expert_totals, expert_criteria = cm.load_expert(args.grades_csv, args.rubric_dir, args.corpus)
-    out_dir = Path(args.out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
 
     in_scope = results["essay_id"].nunique()
     essays = analysis_set(results)
