@@ -1,0 +1,61 @@
+# Pilot configuration. Values here are STARTING points, not final
+# decisions; the deferred parameters are fixed in Phase 5.
+experiment_id: pilot_01
+description: "Pilot to calibrate deferred parameters"
+corpus_path: ../data/llm-grading-research-dataset
+rubric_dir: rubric
+min_words: 1000
+subset_csv: data/pilot_subset.csv
+results_dir: results
+repetitions: 5                     # deferred: final count set after pilot
+
+conditions:
+  - condition_id: single_pass_baseline
+    architecture: single_pass
+    model: &local_model
+      provider: openai             # LM Studio speaks the OpenAI API
+      hoster: local             # LM Studio; not a Phase 5 cloud hoster
+      model: qwen/qwen3.5-9b
+      base_url: http://localhost:1234/v1
+      temperature: 0.0             # deferred: temperature vs. SRQ2 tension
+      seed: 42
+      max_tokens: 4096
+
+  - condition_id: criterion_baseline
+    architecture: criterion_by_criterion
+    model: *local_model
+
+  - condition_id: multi_agent_baseline
+    architecture: multi_agent
+    model: *local_model
+    multi_agent: &ma
+      n_agents: 3
+      aggregation: majority_vote   # deferred: rule fixed after pilot
+
+  # RAG conditions: GRC and Application Security only
+  - condition_id: single_pass_rag
+    architecture: single_pass
+    model: *local_model
+    lab_filter: ["GRC", "Application Security"]
+    rag: &rag_stack
+      enabled: true
+      embedding_model: sentence-transformers/all-MiniLM-L6-v2
+      chunk_size: 800
+      chunk_overlap: 100
+      top_k: 5
+      knowledge_base_paths:
+        GRC: knowledge_base/grc
+        Application Security: knowledge_base/appsec
+
+  - condition_id: criterion_rag
+    architecture: criterion_by_criterion
+    model: *local_model
+    lab_filter: ["GRC", "Application Security"]
+    rag: *rag_stack
+
+  - condition_id: multi_agent_rag
+    architecture: multi_agent
+    model: *local_model
+    lab_filter: ["GRC", "Application Security"]
+    multi_agent: *ma
+    rag: *rag_stack

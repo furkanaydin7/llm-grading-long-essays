@@ -1,0 +1,123 @@
+# Pilot P2 (docs/pilot_decisions.md, D10): the run of configs/pilot_images.yaml
+# without images. Only its prompt tokens are used, as the baseline from which
+# metrics/pilot_images.py computes the tokens that the images add.
+# The three baseline models of P1 grade the 16 submissions of 25FS IoT
+# Security and 26FS Incident Response that contain at least one image
+# (configs/pilot_images_subset.csv, 89 images), with single-pass and
+# criterion-by-criterion, one repetition, at the temperature selected by P4
+# (0.1). Images are attached as D10 prescribes, without a cap. The model
+# blocks are those of configs/pilot_multi_agent.yaml. The run records
+# rejected requests, parse rate, tokens, latency and cost; it computes no
+# agreement value and selects only the image cap under the rule of P2.
+experiment_id: pilot_images_text
+description: 'Pilot P2, comparison run without images (Qwen3.8-27B, Gemma 4 31B,
+  GPT-5.6 Luna, single-pass and criterion-by-criterion, one repetition)'
+corpus_path: ../data/llm-grading-research-dataset
+rubric_dir: rubric
+min_words: 1000
+subset_csv: configs/pilot_images_subset.csv
+results_dir: results
+repetitions: 1
+parallel_conditions: true
+images:
+  enabled: false
+  max_per_call: null
+conditions:
+- condition_id: single_pass_qwen3_8_27b
+  architecture: single_pass
+  model:
+    provider: openai
+    hoster: deepinfra
+    model: Qwen/Qwen3.8-27B
+    quantization: bf16
+    base_url: https://api.deepinfra.com/v1/openai
+    api_key_env: DEEPINFRA_API_KEY
+    temperature: 0.1
+    top_p: 1.0
+    top_k: 0
+    seed: 42
+    max_tokens: 4096
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+    max_concurrency: 16
+- condition_id: criterion_by_criterion_qwen3_8_27b
+  architecture: criterion_by_criterion
+  model:
+    provider: openai
+    hoster: deepinfra
+    model: Qwen/Qwen3.8-27B
+    quantization: bf16
+    base_url: https://api.deepinfra.com/v1/openai
+    api_key_env: DEEPINFRA_API_KEY
+    temperature: 0.1
+    top_p: 1.0
+    top_k: 0
+    seed: 42
+    max_tokens: 4096
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+    max_concurrency: 16
+- condition_id: single_pass_gemma_4_31b
+  architecture: single_pass
+  model:
+    provider: openai
+    hoster: deepinfra
+    model: google/gemma-4-31B-it
+    quantization: fp8
+    base_url: https://api.deepinfra.com/v1/openai
+    api_key_env: DEEPINFRA_API_KEY
+    temperature: 0.1
+    top_p: 1.0
+    top_k: 0
+    seed: 42
+    max_tokens: 4096
+    max_concurrency: 16
+- condition_id: criterion_by_criterion_gemma_4_31b
+  architecture: criterion_by_criterion
+  model:
+    provider: openai
+    hoster: deepinfra
+    model: google/gemma-4-31B-it
+    quantization: fp8
+    base_url: https://api.deepinfra.com/v1/openai
+    api_key_env: DEEPINFRA_API_KEY
+    temperature: 0.1
+    top_p: 1.0
+    top_k: 0
+    seed: 42
+    max_tokens: 4096
+    max_concurrency: 16
+- condition_id: single_pass_gpt_5_6_luna
+  architecture: single_pass
+  model:
+    provider: openai
+    hoster: openai
+    model: gpt-5.6-luna
+    quantization: not disclosed
+    api_key_env: OPENAI_API_KEY
+    temperature: 0.1
+    top_p: 1.0
+    top_k: 0
+    seed: 42
+    max_tokens: 4096
+    extra_body:
+      reasoning_effort: none
+    max_concurrency: 16
+- condition_id: criterion_by_criterion_gpt_5_6_luna
+  architecture: criterion_by_criterion
+  model:
+    provider: openai
+    hoster: openai
+    model: gpt-5.6-luna
+    quantization: not disclosed
+    api_key_env: OPENAI_API_KEY
+    temperature: 0.1
+    top_p: 1.0
+    top_k: 0
+    seed: 42
+    max_tokens: 4096
+    extra_body:
+      reasoning_effort: none
+    max_concurrency: 16

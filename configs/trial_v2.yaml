@@ -1,0 +1,129 @@
+# Trial run before the tag experiment-freeze-v2 (decision log 2026-11-12,
+# procedure step 3). Identical to configs/main.yaml except experiment_id,
+# description, repetitions (1) and subset_csv (three submissions: one GRC and
+# one Application Security submission for the RAG conditions, the latter naming
+# CVEs, and one Incident Response submission with images). Its results are a
+# check of the result format only and are never evaluated.
+experiment_id: trial_v2
+description: 'Trial run before experiment-freeze-v2: configs/main.yaml with three
+  submissions and one repetition'
+corpus_path: ../data/llm-grading-research-dataset
+rubric_dir: rubric
+min_words: 1000
+results_dir: results
+repetitions: 1
+subset_csv: configs/trial_v2_subset.csv
+parallel_conditions: true
+images:
+  enabled: true
+  max_per_call: null
+
+conditions:
+# Baseline conditions, full filtered corpus (135 submissions)
+- condition_id: single_pass_qwen3_8_27b
+  architecture: single_pass
+  model: &qwen
+    provider: openai
+    hoster: deepinfra
+    model: Qwen/Qwen3.8-27B
+    quantization: bf16
+    base_url: https://api.deepinfra.com/v1/openai
+    api_key_env: DEEPINFRA_API_KEY
+    temperature: 0.1
+    top_p: 1.0
+    top_k: 0
+    seed: 42
+    max_tokens: 4096
+    client_max_retries: 2
+    client_timeout_s: 600
+    client_connect_timeout_s: 5
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+    max_concurrency: 16
+- condition_id: criterion_by_criterion_qwen3_8_27b
+  architecture: criterion_by_criterion
+  model: *qwen
+- condition_id: multi_agent_qwen3_8_27b
+  architecture: multi_agent
+  model: *qwen
+  multi_agent: &ma
+    n_agents: 3
+    aggregation: majority_vote
+    agent_architecture: criterion_by_criterion
+- condition_id: single_pass_gemma_4_31b
+  architecture: single_pass
+  model: &gemma
+    provider: openai
+    hoster: deepinfra
+    model: google/gemma-4-31B-it
+    quantization: fp8
+    base_url: https://api.deepinfra.com/v1/openai
+    api_key_env: DEEPINFRA_API_KEY
+    temperature: 0.1
+    top_p: 1.0
+    top_k: 0
+    seed: 42
+    max_tokens: 4096
+    client_max_retries: 2
+    client_timeout_s: 600
+    client_connect_timeout_s: 5
+    max_concurrency: 16
+- condition_id: criterion_by_criterion_gemma_4_31b
+  architecture: criterion_by_criterion
+  model: *gemma
+- condition_id: multi_agent_gemma_4_31b
+  architecture: multi_agent
+  model: *gemma
+  multi_agent: *ma
+- condition_id: single_pass_gpt_5_6_luna
+  architecture: single_pass
+  model: &luna
+    provider: openai
+    hoster: openai
+    model: gpt-5.6-luna
+    quantization: not disclosed
+    api_key_env: OPENAI_API_KEY
+    temperature: 0.1
+    top_p: 1.0
+    top_k: 0
+    seed: 42
+    max_tokens: 4096
+    client_max_retries: 2
+    client_timeout_s: 600
+    client_connect_timeout_s: 5
+    extra_body:
+      reasoning_effort: none
+    max_concurrency: 16
+- condition_id: criterion_by_criterion_gpt_5_6_luna
+  architecture: criterion_by_criterion
+  model: *luna
+- condition_id: multi_agent_gpt_5_6_luna
+  architecture: multi_agent
+  model: *luna
+  multi_agent: *ma
+# RAG conditions, GRC and Application Security (77 submissions)
+- condition_id: single_pass_rag_qwen3_8_27b
+  architecture: single_pass
+  model: *qwen
+  lab_filter: [GRC, Application Security]
+  rag: &rag
+    enabled: true
+    embedding_model: sentence-transformers/all-MiniLM-L6-v2
+    chunk_size: 400
+    chunk_overlap: 200
+    top_k: 2
+    knowledge_base_paths:
+      GRC: knowledge_base/grc
+      Application Security: knowledge_base/appsec
+- condition_id: criterion_by_criterion_rag_qwen3_8_27b
+  architecture: criterion_by_criterion
+  model: *qwen
+  lab_filter: [GRC, Application Security]
+  rag: *rag
+- condition_id: multi_agent_rag_qwen3_8_27b
+  architecture: multi_agent
+  model: *qwen
+  multi_agent: *ma
+  lab_filter: [GRC, Application Security]
+  rag: *rag

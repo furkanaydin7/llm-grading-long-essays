@@ -1,0 +1,79 @@
+{
+  "rubric_id": "26FS_information-security-data-classification",
+  "title": "Information Security / Data Classification (26FS)",
+  "term": "26FS",
+  "lab_id": "01-information-security",
+  "lab_label": "Information Security / Data Classification",
+  "total_points": 60.0,
+  "criteria": [
+    {
+      "criterion_id": "C01",
+      "name": "Inventory comprehensiveness: ≥6 distinct data types covering both clinical and administrative data (incl. types from the example and class activity)",
+      "description": "Inventory comprehensiveness: ≥6 distinct data types covering both clinical and administrative data (incl. types from the example and class activity)",
+      "max_points": 10.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C02",
+      "name": "Appropriateness: each data type assigned a correct level using the 5-level framework",
+      "description": "Appropriateness: each data type assigned a correct level using the 5-level framework",
+      "max_points": 15.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C03",
+      "name": "Justification: each classification has a brief, healthcare-relevant justification that demonstrates understanding of the task",
+      "description": "Justification: each classification has a brief, healthcare-relevant justification that demonstrates understanding of the task",
+      "max_points": 15.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C04",
+      "name": "Reflection Q1 – Classification difficulty: identifies which data types were hardest to classify and explains why (e.g. ambiguous / context-dependent cases)",
+      "description": "Reflection Q1 – Classification difficulty: identifies which data types were hardest to classify and explains why (e.g. ambiguous / context-dependent cases):\n4 pts: thoughtful, names specific items with clear reasoning\n2 pts: superficial or generic answer",
+      "max_points": 4.0,
+      "level_descriptors": {
+        "4": "thoughtful, names specific items with clear reasoning",
+        "2": "superficial or generic answer"
+      }
+    },
+    {
+      "criterion_id": "C05",
+      "name": "Reflection Q2 – Protective value: explains how the classification framework helps the practice better protect patient information (connects levels to controls / handling",
+      "description": "Reflection Q2 – Protective value: explains how the classification framework helps the practice better protect patient information (connects levels to controls / handling):\n4 pts: concrete, links classification to protection measures\n2 pts: vague benefit statement",
+      "max_points": 4.0,
+      "level_descriptors": {
+        "4": "concrete, links classification to protection measures",
+        "2": "vague benefit statement"
+      }
+    },
+    {
+      "criterion_id": "C06",
+      "name": "Reflection Q3 – Implementation challenges: identifies practical/feasibility challenges for a small Swiss practice (staff, paper+electronic mix, cost, culture)",
+      "description": "Reflection Q3 – Implementation challenges: identifies practical/feasibility challenges for a small Swiss practice (staff, paper+electronic mix, cost, culture):\n4 pts: realistic, practice-specific hurdles\n2 pts: generic challenge mention",
+      "max_points": 4.0,
+      "level_descriptors": {
+        "4": "realistic, practice-specific hurdles",
+        "2": "generic challenge mention"
+      }
+    },
+    {
+      "criterion_id": "C07",
+      "name": "Depth of classification reasoning: multi-factor risk awareness (legal, privacy, operational) and/or harm scenarios for high-risk (L4–L5) items",
+      "description": "Depth of classification reasoning: multi-factor risk awareness (legal, privacy, operational) and/or harm scenarios for high-risk (L4–L5) items:\n5 pts: clear multi-factor reasoning or detailed harm analysis on ≥2 items\n3 pts: solid reasoning on ≥1 item\n1 pt: attempted but superficial",
+      "max_points": 5.0,
+      "level_descriptors": {
+        "5": "clear multi-factor reasoning or detailed harm analysis on ≥2 items",
+        "3": "solid reasoning on ≥1 item",
+        "1": "attempted but superficial"
+      }
+    },
+    {
+      "criterion_id": "C08",
+      "name": "Professional breadth: additional relevant data types beyond the 6 required (≥2) OR explicit linkage of classifications to required handling controls",
+      "description": "Professional breadth: additional relevant data types beyond the 6 required (≥2) OR explicit linkage of classifications to required handling controls",
+      "max_points": 3.0,
+      "level_descriptors": {}
+    }
+  ]
+}

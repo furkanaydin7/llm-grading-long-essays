@@ -1,0 +1,30 @@
+# Environment
+.venv/
+__pycache__/
+*.egg-info/
+.env
+.DS_Store
+.idea/
+
+# Corpus and anything personal: never in the repository.
+# Patterns are anchored with a leading slash, so that they match the corpus
+# directories at the repository root and not, for instance, the source package
+# src/grading_pipeline/corpus/.
+*.zip
+/data/
+/submissions/
+/llm-grading-research-dataset/
+/corpus/
+
+# Knowledge base: licensing, see Phase 4.3. Source lists are versioned.
+# The directory itself must stay visible to git, otherwise the
+# SOURCES.md exception below never takes effect.
+/knowledge_base/**
+!/knowledge_base/*/
+!/knowledge_base/*/SOURCES.md
+# K5 (decision log 2026-11-12): hashes of the reference files are versioned.
+!/knowledge_base/*/MANIFEST.sha256
+
+# Results: backed up externally, not versioned
+/results/*
+!/results/.gitkeep

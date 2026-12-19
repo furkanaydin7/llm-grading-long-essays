@@ -1,0 +1,66 @@
+{
+  "rubric_id": "25FS_incident-response",
+  "title": "Incident Response (25FS)",
+  "term": "25FS",
+  "lab_id": "05-incident-response",
+  "lab_label": "Incident Response",
+  "total_points": 60.0,
+  "criteria": [
+    {
+      "criterion_id": "C01",
+      "name": "• Scope & Roles: participants + ≥ 1 communication flow.\n• IR phases: ≥ 1 concrete step each.\n• Timeline with ≥ 3 milestones, risk‑based order.\n• Submission includes name & email.",
+      "description": "• Scope & Roles: participants + ≥ 1 communication flow.\n• IR phases: ≥ 1 concrete step each.\n• Timeline with ≥ 3 milestones, risk‑based order.\n• Submission includes name & email.",
+      "max_points": 40.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C02",
+      "name": "Rationale for each action, with ≥ 1 reference.",
+      "description": "Rationale for each action, with ≥ 1 reference.",
+      "max_points": 4.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C03",
+      "name": "Post‑incident artefact outlined (e.g., lessons‑learned template).",
+      "description": "Post‑incident artefact outlined (e.g., lessons‑learned template).",
+      "max_points": 2.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C04",
+      "name": "All phases have multiple concrete steps mapped to framework (NIST etc.).",
+      "description": "All phases have multiple concrete steps mapped to framework (NIST etc.).",
+      "max_points": 4.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C05",
+      "name": "Risk prioritisation using quantitative or qualitative metrics.",
+      "description": "Risk prioritisation using quantitative or qualitative metrics.",
+      "max_points": 3.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C06",
+      "name": "Granular timeline with durations, SLAs, responsibilities.",
+      "description": "Granular timeline with durations, SLAs, responsibilities.",
+      "max_points": 4.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C07",
+      "name": "Feasibility analysis for small‑practice setting (staff, budget, downtime).",
+      "description": "Feasibility analysis for small‑practice setting (staff, budget, downtime).",
+      "max_points": 2.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C08",
+      "name": "Presentation quality (playbook excerpt / comms template formatted).",
+      "description": "Presentation quality (playbook excerpt / comms template formatted).",
+      "max_points": 1.0,
+      "level_descriptors": {}
+    }
+  ]
+}

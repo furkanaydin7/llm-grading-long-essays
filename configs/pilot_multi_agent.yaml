@@ -1,0 +1,80 @@
+# Pilot step 5.5, P6 (docs/pilot_decisions.md): multi-agent run with the
+# decided aggregation rule (majority vote). The three baseline models of P1
+# each run multi-agent once (one repetition) on the pilot subset of step 5.1
+# (32 submissions, data/pilot_subset.csv) at the temperature selected by P4
+# (0.1). The model blocks are those of configs/pilot_p1.yaml except for
+# max_concurrency. Agents are instances of the condition model with the D8
+# seed rule (D9). The run measures validity, tokens, costs and latency for the
+# cost projection of step 5.7; it selects nothing.
+experiment_id: pilot_multi_agent
+description: 'Pilot step 5.5, P6: multi-agent with majority vote (Qwen3.8-27B, Gemma
+  4 31B, GPT-5.6 Luna, one repetition)'
+corpus_path: ../data/llm-grading-research-dataset
+rubric_dir: rubric
+min_words: 1000
+subset_csv: data/pilot_subset.csv
+results_dir: results
+repetitions: 1
+parallel_conditions: true
+conditions:
+- condition_id: multi_agent_qwen3_8_27b
+  architecture: multi_agent
+  model:
+    provider: openai
+    hoster: deepinfra
+    model: Qwen/Qwen3.8-27B
+    quantization: bf16
+    base_url: https://api.deepinfra.com/v1/openai
+    api_key_env: DEEPINFRA_API_KEY
+    temperature: 0.1
+    top_p: 1.0
+    top_k: 0
+    seed: 42
+    max_tokens: 4096
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+    max_concurrency: 16
+  multi_agent:
+    n_agents: 3
+    aggregation: majority_vote
+    agent_architecture: criterion_by_criterion
+- condition_id: multi_agent_gemma_4_31b
+  architecture: multi_agent
+  model:
+    provider: openai
+    hoster: deepinfra
+    model: google/gemma-4-31B-it
+    quantization: fp8
+    base_url: https://api.deepinfra.com/v1/openai
+    api_key_env: DEEPINFRA_API_KEY
+    temperature: 0.1
+    top_p: 1.0
+    top_k: 0
+    seed: 42
+    max_tokens: 4096
+    max_concurrency: 16
+  multi_agent:
+    n_agents: 3
+    aggregation: majority_vote
+    agent_architecture: criterion_by_criterion
+- condition_id: multi_agent_gpt_5_6_luna
+  architecture: multi_agent
+  model:
+    provider: openai
+    hoster: openai
+    model: gpt-5.6-luna
+    quantization: not disclosed
+    api_key_env: OPENAI_API_KEY
+    temperature: 0.1
+    top_p: 1.0
+    top_k: 0
+    seed: 42
+    max_tokens: 4096
+    extra_body:
+      reasoning_effort: none
+    max_concurrency: 16
+  multi_agent:
+    n_agents: 3
+    aggregation: majority_vote
+    agent_architecture: criterion_by_criterion

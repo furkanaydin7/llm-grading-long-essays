@@ -1,0 +1,70 @@
+{
+  "rubric_id": "26FS_iam",
+  "title": "IAM (26FS)",
+  "term": "26FS",
+  "lab_id": "03-iam",
+  "lab_label": "IAM",
+  "total_points": 60.0,
+  "criteria": [
+    {
+      "criterion_id": "C01",
+      "name": "Valid access types and internal consistency",
+      "description": "Each cell uses a valid access type from the 5-level scale (No Access / Read Only / Read-Write / Full Access / Admin Access) and is internally consistent",
+      "max_points": 14.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C02",
+      "name": "Access choices reflect least-privilege and role-appropriateness, no obvious errors",
+      "description": "Access choices reflect least-privilege and role-appropriateness, no obvious errors (e.g. Reception cannot delete patient records; IT does not get clinical Full Access without rationale)",
+      "max_points": 14.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C03",
+      "name": "Explanations of design decisions provided, with brief justification for the non-trivial / non-default cells",
+      "description": "Explanations of design decisions provided (required by the submission instructions) — brief justification for the non-trivial / non-default cells",
+      "max_points": 12.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C04",
+      "name": "System Boundaries: what information lives in each of the 4 layers",
+      "description": "System Boundaries – explains what information lives in each of the 4 layers (LDAP directory, identity provider e.g. Keycloak, inventory e.g. GLPI, application layer) with correct separation of concerns",
+      "max_points": 5.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C05",
+      "name": "Access Model: describes the access model backing the matrix in more detail",
+      "description": "Access Model – describes the access model backing the matrix in more detail; 3 pts: coherent RBAC/role model clearly tied to the matrix + justified break-glass scenarios; 2 pts: solid model, weak or generic break-glass treatment; 1 pt: superficial restatement of the matrix",
+      "max_points": 3.0,
+      "level_descriptors": {
+        "3": "coherent RBAC/role model clearly tied to the matrix + justified break-glass scenarios",
+        "2": "solid model, weak or generic break-glass treatment",
+        "1": "superficial restatement of the matrix"
+      }
+    },
+    {
+      "criterion_id": "C06",
+      "name": "Break-glass governance",
+      "description": "Break-glass governance (warning callout requirements) – states who may trigger emergency access, the fallback if the primary admin/approver is unavailable, and how access is time-limited, justified, logged, and reviewed afterwards (must not rely on a single always-available LDAP admin)",
+      "max_points": 4.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C07",
+      "name": "Operational handling (workable flows)",
+      "description": "Operational Handling – workable flows for onboarding a new employee, changing a staff member's role, and granting temporary access to an external vendor (≈1 pt per scenario handled credibly)",
+      "max_points": 4.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C08",
+      "name": "Audit – explains how the clinic demonstrates least privilege and articulates the risks of stale / unreviewed break-glass overrides",
+      "description": "Audit – explains how the clinic demonstrates least privilege and articulates the risks of stale / unreviewed break-glass overrides",
+      "max_points": 4.0,
+      "level_descriptors": {}
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "rubric_id": "25FS_grc",
+  "title": "GRC (25FS)",
+  "term": "25FS",
+  "lab_id": "06-grc",
+  "lab_label": "GRC",
+  "total_points": 60.0,
+  "criteria": [
+    {
+      "criterion_id": "C01",
+      "name": "Either Map ≥ 1 vulnerability per component to controls across Protect, Detect, Respond, Recover. // Or assess the overall conviction potential of the underlying GRC report",
+      "description": "Map ≥ 1 vulnerability per component to controls across Protect, Detect, Respond, Recover.",
+      "max_points": 40.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C02",
+      "name": "Healthcare‑specific considerations & detailed control descriptions. // or assess the fitting to the health domain",
+      "description": "Healthcare‑specific considerations & detailed control descriptions.",
+      "max_points": 5.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C03",
+      "name": "Multiple vulnerabilities for key components (complete matrix). // or select concrete recommendation steps",
+      "description": "Multiple vulnerabilities for key components (complete matrix).",
+      "max_points": 3.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C04",
+      "name": "Prioritise controls & discuss implementation considerations. // Or display a critical resource balancing or trade-of",
+      "description": "Prioritise controls & discuss implementation considerations.",
+      "max_points": 5.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C05",
+      "name": "Implementation roadmap with conflict analysis (security vs clinical).",
+      "description": "Implementation roadmap with conflict analysis (security vs clinical).",
+      "max_points": 4.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C06",
+      "name": "Presentation quality (readable matrix, consistent IDs). // Or rate the overall styling and readibility",
+      "description": "Presentation quality (readable matrix, consistent IDs).",
+      "max_points": 3.0,
+      "level_descriptors": {}
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "rubric_id": "25FS_iam",
+  "title": "IAM (25FS)",
+  "term": "25FS",
+  "lab_id": "03-iam",
+  "lab_label": "IAM",
+  "total_points": 60.0,
+  "criteria": [
+    {
+      "criterion_id": "C01",
+      "name": "Access‑control matrix fully populated, no obvious errors",
+      "description": "Access‑control matrix fully populated, no obvious errors",
+      "max_points": 40.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C02",
+      "name": "At least one special condition bracketed (time/location/emergency).",
+      "description": "At least one special condition bracketed (time/location/emergency).",
+      "max_points": 5.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C03",
+      "name": "Inline least-privilege logic and brief justification for any non-default.",
+      "description": "Inline least-privilege logic and brief justification for any non-default.",
+      "max_points": 5.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C04",
+      "name": "Comprehensive special conditions (may incude but not limited to: approval flows, on/off-boarding, maintenance windows, audit logs)",
+      "description": "Comprehensive special conditions (may incude but not limited to: approval flows, on/off-boarding, maintenance windows, audit logs).",
+      "max_points": 5.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C05",
+      "name": "Explicit audit-logging & monitoring plan.",
+      "description": "Explicit audit-logging & monitoring plan.",
+      "max_points": 5.0,
+      "level_descriptors": {}
+    }
+  ]
+}

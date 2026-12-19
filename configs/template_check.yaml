@@ -1,0 +1,47 @@
+experiment_id: template_check
+description: "Manual template check, master plan step 3.3"
+corpus_path: ../data/llm-grading-research-dataset
+rubric_dir: rubric
+min_words: 1000
+subset_csv: data/template_check_subset.csv
+results_dir: results
+repetitions: 1
+
+conditions:
+  - condition_id: single_pass_check
+    architecture: single_pass
+    model: &local_model
+      provider: openai
+      hoster: local             # LM Studio; not a Phase 5 cloud hoster
+      model: qwen/qwen3.5-9b
+      base_url: http://localhost:1234/v1
+      temperature: 0.0
+      top_p: 1.0
+      seed: 42
+      max_tokens: 8192
+      extra_body:
+        chat_template_kwargs:
+          enable_thinking: false
+
+  - condition_id: criterion_check
+    architecture: criterion_by_criterion
+    model: *local_model
+
+  - condition_id: single_pass_t01
+    architecture: single_pass
+    model: &local_model_t01
+      provider: openai
+      hoster: local             # LM Studio; not a Phase 5 cloud hoster
+      model: qwen/qwen3.5-9b
+      base_url: http://localhost:1234/v1
+      temperature: 0.1
+      top_p: 1.0
+      seed: 42
+      max_tokens: 8192
+      extra_body:
+        chat_template_kwargs:
+          enable_thinking: false
+
+  - condition_id: criterion_t01
+    architecture: criterion_by_criterion
+    model: *local_model_t01
