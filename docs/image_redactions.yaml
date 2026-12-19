@@ -1,0 +1,10 @@
+# Image regions blacked out in memory before an image is sent to a model
+# (D10, decision of 2026-10-23, open item 169). Keyed by the full SHA-256 of
+# the original file in the dataset, which is never changed. Box: [x0, y0, x1,
+# y1] in pixels, inclusive. Applied by src/grading_pipeline/corpus/images.py.
+redactions:
+  - sha256: cbecb91cb21897b58239192fd743938a543d91f77e28f918c4474cfa01606f96
+    submission_id: 26FS-STU-007-04-incident-response
+    image: assets/artifact_001/image_005.png
+    box: [0, 0, 344, 23]
+    reason: Windows user profile name in a terminal prompt

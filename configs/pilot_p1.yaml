@@ -1,0 +1,94 @@
+# Pilot step 5.2, P1 (docs/pilot_decisions.md): model and pool selection.
+# All five candidates grade the pilot subset of step 5.1 (32 submissions,
+# data/pilot_subset.csv) from text only, with the single-pass architecture,
+# at temperature 0.1 and with one repetition. One condition per candidate, so
+# that the results of each model are stored separately. The model blocks are
+# those of configs/candidate_<model>.yaml, which passed the smoke test of
+# 2026-10-17. MAE, parse rate and Spearman are computed under metrics/.
+experiment_id: pilot_p1_model_selection
+description: 'Pilot step 5.2, P1: model and pool selection (single-pass, text only)'
+corpus_path: ../data/llm-grading-research-dataset
+rubric_dir: rubric
+min_words: 1000
+subset_csv: data/pilot_subset.csv
+results_dir: results
+repetitions: 1
+conditions:
+- condition_id: single_pass_qwen3_8_27b
+  architecture: single_pass
+  model:
+    provider: openai
+    hoster: deepinfra
+    model: Qwen/Qwen3.8-27B
+    quantization: bf16
+    base_url: https://api.deepinfra.com/v1/openai
+    api_key_env: DEEPINFRA_API_KEY
+    temperature: 0.1
+    top_p: 1.0
+    top_k: 0
+    seed: 42
+    max_tokens: 4096
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+- condition_id: single_pass_gemma_4_31b
+  architecture: single_pass
+  model:
+    provider: openai
+    hoster: deepinfra
+    model: google/gemma-4-31B-it
+    quantization: fp8
+    base_url: https://api.deepinfra.com/v1/openai
+    api_key_env: DEEPINFRA_API_KEY
+    temperature: 0.1
+    top_p: 1.0
+    top_k: 0
+    seed: 42
+    max_tokens: 4096
+- condition_id: single_pass_deepseek_v4_flash_0731
+  architecture: single_pass
+  model:
+    provider: openai
+    hoster: deepinfra
+    model: deepseek-ai/DeepSeek-V4-Flash-0731
+    quantization: fp8
+    base_url: https://api.deepinfra.com/v1/openai
+    api_key_env: DEEPINFRA_API_KEY
+    temperature: 0.1
+    top_p: 1.0
+    top_k: 0
+    seed: 42
+    max_tokens: 4096
+    extra_body:
+      reasoning_effort: none
+- condition_id: single_pass_glm_5_2
+  architecture: single_pass
+  model:
+    provider: openai
+    hoster: deepinfra
+    model: zai-org/GLM-5.2
+    quantization: fp4
+    base_url: https://api.deepinfra.com/v1/openai
+    api_key_env: DEEPINFRA_API_KEY
+    temperature: 0.1
+    top_p: 1.0
+    top_k: 0
+    seed: 42
+    max_tokens: 4096
+    extra_body:
+      reasoning_effort: none
+- condition_id: single_pass_gpt_5_6_luna
+  architecture: single_pass
+  model:
+    provider: openai
+    hoster: openai
+    model: gpt-5.6-luna
+    quantization: not disclosed
+    api_key_env: OPENAI_API_KEY
+    temperature: 0.1
+    top_p: 1.0
+    top_k: 0
+    seed: 42
+    max_tokens: 4096
+    extra_body:
+      reasoning_effort: none

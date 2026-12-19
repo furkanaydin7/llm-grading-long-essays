@@ -1,0 +1,43 @@
+# Supplementary runs through Sign in with ChatGPT (decision log 2026-10-31,
+# docs/pilot_decisions.md P9 and its amendment, open items 212, 213, 221).
+# One condition: single-pass, without RAG, on the supervisor's ChatGPT Pro plan.
+# Every value below is fixed by a pilot entry or a design decision:
+#   135 submissions (min_words 1000), images, no cap   as configs/main.yaml (P2)
+#   repetitions 5                                      P9 rule 1
+#   temperature, top_p, top_k, seed, max_tokens null   P9 rule 2 (not accepted
+#                                                      by Sign in with ChatGPT)
+#   reasoning effort low: lowest effort Astra accepts, P9 amendment of 2026-11-05
+#   max_concurrency 4    the calibrations of 2026-10-31 and 2026-11-02 ran four
+#                        calls in parallel without error; higher values are
+#                        untested on this route (own reasoning)
+# Prompt templates, architectures and rubrics are those of the freeze.
+experiment_id: siwc_single_pass
+description: 'Supplementary run through Sign in with ChatGPT: single-pass, gpt-6-astra,
+  135 submissions, five repetitions (P9)'
+corpus_path: ../data/llm-grading-research-dataset
+rubric_dir: rubric
+min_words: 1000
+results_dir: results/siwc
+repetitions: 5
+parallel_conditions: false
+images:
+  enabled: true
+  max_per_call: null
+
+conditions:
+- condition_id: single_pass_gpt_6_astra_siwc
+  architecture: single_pass
+  model:
+    provider: openai_siwc
+    hoster: openai (ChatGPT Pro, Sign in with ChatGPT)
+    model: gpt-6-astra
+    quantization: not disclosed
+    temperature: null
+    top_p: null
+    top_k: null
+    seed: null
+    max_tokens: null
+    extra_body:
+      reasoning:
+        effort: low
+    max_concurrency: 4

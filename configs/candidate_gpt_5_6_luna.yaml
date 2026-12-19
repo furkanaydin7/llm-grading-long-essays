@@ -1,0 +1,29 @@
+# Smoke-test config for candidate gpt-5.6-luna (pilot step 5.2, open items 39, 127).
+# Used by scripts/smoke_test_hoster.py, which reads only the model block of the
+# first condition. Hoster, model ID and quantisation: docs/model_screening.md.
+# Sampling values are starting points; top_k = 0 (disabled) follows D8 of
+# 2026-10-17, temperature and top_p are fixed in steps 5.2 and 5.3.
+experiment_id: smoke_gpt_5_6_luna
+description: "Smoke test of gpt-5.6-luna at openai"
+corpus_path: ../data/llm-grading-research-dataset
+rubric_dir: rubric
+min_words: 1000
+results_dir: results
+repetitions: 1
+
+conditions:
+  - condition_id: single_pass_baseline
+    architecture: single_pass
+    model:
+      provider: openai             # OpenAI chat completions protocol
+      hoster: openai
+      model: gpt-5.6-luna
+      quantization: "not disclosed"
+      api_key_env: OPENAI_API_KEY
+      temperature: 0.1
+      top_p: 1.0
+      top_k: 0                     # disabled (D8, 2026-10-17)
+      seed: 42
+      max_tokens: 4096
+      extra_body:
+        reasoning_effort: none    # default is medium; temperature and top_p only with none

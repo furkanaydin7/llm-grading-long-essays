@@ -1,0 +1,76 @@
+{
+  "rubric_id": "25FS_application-security",
+  "title": "Application Security (25FS)",
+  "term": "25FS",
+  "lab_id": "02-application-security",
+  "lab_label": "Application Security",
+  "total_points": 60.0,
+  "criteria": [
+    {
+      "criterion_id": "C01",
+      "name": "Selects at least five relevant vulnerabilities and maps each to a concrete system component",
+      "description": "Selects at least five relevant vulnerabilities and correctly maps each to a concrete system component",
+      "max_points": 8.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C02",
+      "name": "Identifies appropriate specific healthcare data at risk for every vulnerability",
+      "description": "Identifies appropriate specific healthcare data at risk for every vulnerability",
+      "max_points": 12.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C03",
+      "name": "Briefly and logically describes patient-care impact for every vulnerability in table records",
+      "description": "Briefly and logically describes patient-care impact for every vulnerability in table records",
+      "max_points": 12.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C04",
+      "name": "Provides executive summary with healthcare-risk overview and summary of recommendations",
+      "description": "Provides executive summary with healthcare-risk overview and summary of recommendations",
+      "max_points": 8.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C05",
+      "name": "Healthcare Impact Analysis Depth",
+      "description": "Healthcare Impact Analysis Depth – analysis of vulnerabilities potential effect on patient-safety / care-continuity",
+      "max_points": 6.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C06",
+      "name": "Healthcare-Appropriate Mitigations",
+      "description": "Healthcare-Appropriate Mitigations – mitigation recommendations that respect clinical constraints and consider implementation specifics",
+      "max_points": 6.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C07",
+      "name": "Vulnerability Technical Details",
+      "description": "Vulnerability Technical Details - depth of vulnerability technical details discussion (points not fixed, just milestones):\n4 pts: Explains exploit path, prerequisites;\n2 pts: correct but superficial;",
+      "max_points": 4.0,
+      "level_descriptors": {
+        "4": "Explains exploit path, prerequisites",
+        "2": "correct but superficial;"
+      }
+    },
+    {
+      "criterion_id": "C08",
+      "name": "Extra vulnerabilities",
+      "description": "Extra vulnerabilities – description of additional vulnerabilities beyond five required, should follow minimal requirements ( >= 1)",
+      "max_points": 2.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C09",
+      "name": "Component Interconnection Analysis",
+      "description": "Component Interconnection Analysis – shows cascade effects across multiple subsystems",
+      "max_points": 2.0,
+      "level_descriptors": {}
+    }
+  ]
+}

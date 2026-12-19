@@ -1,0 +1,80 @@
+{
+  "rubric_id": "26FS_application-security",
+  "title": "Application Security (26FS)",
+  "term": "26FS",
+  "lab_id": "02-application-security",
+  "lab_label": "Application Security",
+  "total_points": 60.0,
+  "criteria": [
+    {
+      "criterion_id": "C01",
+      "name": "Executive Snapshot – concise intro summarising what could go wrong clinically and operationally across the two CVEs.",
+      "description": "Executive Snapshot – concise intro summarising what could go wrong clinically and operationally across the two CVEs.",
+      "max_points": 5.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C02",
+      "name": "Attack preconditions & CIA impact (both CVEs): realistic preconditions (internet exposure / auth / user interaction / proximity / insider) plus a justified primary CIA impact. 5 pts per CVE.",
+      "description": "Attack preconditions & CIA impact (both CVEs) – realistic preconditions (internet exposure / auth / user interaction / proximity / insider) plus a justified primary CIA impact. 6 pts per CVE.",
+      "max_points": 12.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C03",
+      "name": "Healthcare-specific impact analysis (both CVEs) – patient-safety AND operational impact each rated low/med/high with ≥1 concrete clinical/operational example. 5 pts per CVE.",
+      "description": "Healthcare-specific impact analysis (both CVEs) – patient-safety AND operational impact each rated low/med/high with ≥1 concrete clinical/operational example. 6 pts per CVE.",
+      "max_points": 12.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C04",
+      "name": "Two attack-to-harm chains (one per CVE) – realistic, technically coherent chain: entry point → technical effect → system effect → data/process affected → clinical (patient-facing) consequence. 5 pts per CVE.",
+      "description": "Two attack-to-harm chains (one per CVE) – realistic, technically coherent chain: entry point → technical effect → system effect → data/process affected → clinical (patient-facing) consequence. 6 pts per CVE.",
+      "max_points": 12.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C05",
+      "name": "Prioritised mitigation plan – fast (next 48h) and durable (30–90 days, if applicable) actions; practical for healthcare operations, prioritised by urgency/harm reduction, each briefly justified.",
+      "description": "Prioritised mitigation plan – fast (next 48h) and durable (30–90 days, if applicable) actions; practical for healthcare operations, prioritised by urgency/harm reduction, each briefly justified.",
+      "max_points": 7.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C06",
+      "name": "Clarity, structure & consistency – report is concise, readable, internally consistent, within the 3-page limit.",
+      "description": "Clarity, structure & consistency – report is concise, readable, internally consistent, within the 3-page limit.",
+      "max_points": 2.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C07",
+      "name": "Vulnerability overview – clear description of the chosen vulnerability and its relevance to healthcare systems.",
+      "description": "Vulnerability overview – clear description of the chosen vulnerability and its relevance to healthcare systems.",
+      "max_points": 2.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C08",
+      "name": "Evidence-backed exploitation – step-by-step methodology with tools/techniques and screenshots/artifacts demonstrating what was actually done.",
+      "description": "Evidence-backed exploitation – step-by-step methodology with tools/techniques and screenshots/artifacts demonstrating what was actually done.",
+      "max_points": 4.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C09",
+      "name": "Healthcare translation – concrete explanation of how the exploited weakness could affect patient data/safety and what sensitive data could be exposed.",
+      "description": "Healthcare translation – concrete explanation of how the exploited weakness could affect patient data/safety and what sensitive data could be exposed.",
+      "max_points": 2.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C10",
+      "name": "Actionable remediation – mitigations that directly address the exploited weakness in a healthcare context.",
+      "description": "Actionable remediation – mitigations that directly address the exploited weakness in a healthcare context.",
+      "max_points": 2.0,
+      "level_descriptors": {}
+    }
+  ]
+}

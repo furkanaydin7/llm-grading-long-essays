@@ -1,0 +1,82 @@
+{
+  "rubric_id": "25FS_iot-security",
+  "title": "IoT Security (25FS)",
+  "term": "25FS",
+  "lab_id": "04-iot-security",
+  "lab_label": "IoT Security",
+  "total_points": 60.0,
+  "criteria": [
+    {
+      "criterion_id": "C01",
+      "requires_image_analysis": true,
+      "name": "Technical architecture & entry points",
+      "description": "Technical architecture & entry points – Diagram or prose lists every component, every data flow, and highlights each threat-entry point.",
+      "max_points": 5.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C02",
+      "name": "Vulnerability assessment (≥ 2 vulns)",
+      "description": "Vulnerability assessment (≥ 2 vulns) – Each vuln includes a CVE/CWE (or “none-known” with justification), an OWASP IoT mapping, and a concrete attack vector.",
+      "max_points": 10.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C03",
+      "name": "Technical impact analysis",
+      "description": "Technical impact analysis – For each vuln: explains exploitability, patient-safety implications, confidentiality impact, and availability effects, with clear reasoning.",
+      "max_points": 10.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C04",
+      "name": "Security-control recommendations",
+      "description": "Security-control recommendations – At least 3 controls mapped to the course Matrix, each tied to a vuln, prioritized (P1/P2/…), with concrete technical specs.",
+      "max_points": 10.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C05",
+      "name": "Implementation feasibility",
+      "description": "Implementation feasibility – Discusses technical limits, performance hit, maintenance burden, and UX impact for each recommended control.",
+      "max_points": 5.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C06",
+      "requires_image_analysis": true,
+      "name": "More than default layered diagram with trust boundaries, protocol stacks and asset owner labels",
+      "description": "Layered or sequence diagram that also shows trust boundaries, protocol stacks, and clearly labels asset owners.",
+      "max_points": 4.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C07",
+      "name": "Evidence-based justification",
+      "description": "Evidence-based justification – Cites at least one source (CVE, vendor bulletin, standard, peer-reviewed paper, or similar) per vuln (can be partial).",
+      "max_points": 4.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C08",
+      "name": "Additional vetted vulns or providing PoC snippets / packet traces",
+      "description": "Additional vetted vulns or providing PoC snippets / packet traces that demonstrate exploitability.",
+      "max_points": 4.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C09",
+      "name": "Defence-in-depth layering or cost-benefit commentary",
+      "description": "Defence-in-depth layering or cost-benefit commentary that justifies the chosen priority/order.",
+      "max_points": 4.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C10",
+      "name": "Comparing at least two alternative mitigation paths or including pilot-test / lifecycle-maintenance considerations",
+      "description": "Comparing at least two alternative mitigation paths or including pilot-test / lifecycle-maintenance considerations",
+      "max_points": 4.0,
+      "level_descriptors": {}
+    }
+  ]
+}

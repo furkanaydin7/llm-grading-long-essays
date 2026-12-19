@@ -1,0 +1,317 @@
+# RAG-relevant criteria for the two RAG labs (D6b, decision log 2026-09-06)
+#
+# Filled from 05_RAG_Kriterienanalyse.md (uploaded 2026-09-24). Six
+# criteria were not addressed by that analysis; decided 2026-09-24 by
+# applying the analysis's own test (external-reference dependency) --
+# see each rationale for the reasoning.
+#
+# rag_relevant: true  -> the criterion checks against an external standard
+#                        and retrieval can plausibly help.
+# rag_relevant: false -> the criterion checks structure, clarity, or a
+#                        scenario-internal judgement, nothing external to
+#                        retrieve.
+# reference_source:   the knowledge base the criterion draws on; 'n/a'
+#                      when rag_relevant is false.
+# rationale:           why -- becomes the basis for the RAG coverage
+#                      table in Chapter 4/6.
+# source_types:        D6d -- the knowledge-base source types retrieval may
+#                      search for this criterion, translated one-to-one from
+#                      reference_source (vocabulary: SOURCE_TYPES in
+#                      src/grading_pipeline/rag/retriever.py). Only for
+#                      rag_relevant: true. 'CVE details' in 26FS Application
+#                      Security C04 is read as the NVD entries. Since P7,
+#                      round 2 (2026-10-24), 'nist_csf' denotes the CSF 2.0
+#                      Core (Appendix A) and 'nist_csf_tiers' the Tiers
+#                      (Appendix B), following the parts recorded per
+#                      criterion in the decision log entry of 2026-10-08.
+#
+# Validated by scripts/check_rag_criteria.py against the generated rubric
+# files; run it after any change here or after generate_rubrics.py
+# regenerates a rubric.
+
+25FS_grc:
+  term: 25FS
+  lab_label: GRC
+  rubric_file: rubric/25FS_grc.json
+  criteria:
+  - criterion_id: C01
+    name: Either Map ≥ 1 vulnerability per component to controls across Protect, Detect, R
+    max_points: 40.0
+    rag_relevant: true
+    reference_source: NIST CSF 2.0
+    source_types: [nist_csf]
+    rationale: Map >=1 vulnerability per component to controls across Protect/Detect/Respond/Recover --
+      needs NIST CSF functions and category control descriptions (05_RAG_Kriterienanalyse.md).
+  - criterion_id: C02
+    name: Healthcare‑specific considerations & detailed control descriptions. // or assess
+    max_points: 5.0
+    rag_relevant: true
+    reference_source: NCSC recommendations for the healthcare sector; NIST CSF 2.0
+    source_types: [ncsc, nist_csf]
+    rationale: Healthcare-specific considerations & detailed control descriptions -- judged against sector
+      guidance for hospitals and the CSF control descriptions (05_RAG_Kriterienanalyse.md; source made
+      concrete 2026-09-30).
+  - criterion_id: C03
+    name: Multiple vulnerabilities for key components (complete matrix). // or select conc
+    max_points: 3.0
+    rag_relevant: false
+    reference_source: n/a
+    rationale: Multiple vulnerabilities for key components -- a completeness check, nothing external to
+      retrieve (listed as not RAG-supported in 05_RAG_Kriterienanalyse.md).
+  - criterion_id: C04
+    name: Prioritise controls & discuss implementation considerations. // Or display a cri
+    max_points: 5.0
+    rag_relevant: true
+    reference_source: NIST CSF 2.0 (Implementation Tiers)
+    source_types: [nist_csf_tiers]
+    rationale: Prioritise controls & discuss implementation considerations -- needs the CSF's prioritisation
+      logic (05_RAG_Kriterienanalyse.md).
+  - criterion_id: C05
+    name: Implementation roadmap with conflict analysis (security vs clinical).
+    max_points: 4.0
+    rag_relevant: false
+    reference_source: n/a
+    rationale: Implementation roadmap with conflict analysis -- a planning/synthesis criterion (listed
+      as not RAG-supported in 05_RAG_Kriterienanalyse.md).
+  - criterion_id: C06
+    name: Presentation quality (readable matrix, consistent IDs). // Or rate the overall s
+    max_points: 3.0
+    rag_relevant: false
+    reference_source: n/a
+    rationale: Presentation quality (matrix readability, consistent IDs) -- a structure/clarity criterion
+      (listed as not RAG-supported in 05_RAG_Kriterienanalyse.md).
+26FS_grc:
+  term: 26FS
+  lab_label: GRC
+  rubric_file: rubric/26FS_grc.json
+  criteria:
+  - criterion_id: C01
+    name: Three governance aspects addressed – Exactly three of the five aspects are tackl
+    max_points: 15.0
+    rag_relevant: false
+    reference_source: n/a
+    rationale: Three governance aspects addressed -- scores the number of aspects, their fit to the
+      NovaSpital scenario and their depth, not agreement with an external standard; best practice and
+      framework use are scored in C03 and C04. The aspect definitions are in the task description,
+      which D1 passes to every condition. Reverses 05_RAG_Kriterienanalyse.md (2026-09-30).
+  - criterion_id: C02
+    name: Practicality & realism of enhancements – Recommendations enhance existing struct
+    max_points: 12.0
+    rag_relevant: false
+    reference_source: n/a
+    rationale: Practicality & realism of enhancements -- checks fit to the scenario's own constraints
+      (part-time CISO, budget, existing structure), not against an external standard. Not named in 05_RAG_Kriterienanalyse.md;
+      decided by the same test the analysis itself sets out (2026-09-24).
+  - criterion_id: C03
+    name: 'Security best-practice focus over mere compliance – Goes beyond "meet nFADP" to '
+    max_points: 8.0
+    rag_relevant: true
+    reference_source: nFADP / revDSG text
+    source_types: [nfadp]
+    rationale: Security best-practice focus over mere compliance -- needs the nFADP text to draw the compliance-vs-security-posture
+      line (05_RAG_Kriterienanalyse.md).
+  - criterion_id: C04
+    name: Framework citations – Recommendations are tied to a named source at the point of
+    max_points: 5.0
+    rag_relevant: true
+    reference_source: NIST CSF 2.0, nFADP, NCSC recommendations for the healthcare sector
+    source_types: [nist_csf, nfadp, ncsc]
+    rationale: Framework citations -- needs the citable frameworks themselves to check correct application;
+      the task names NIST CSF 2.0 and NCSC Switzerland, while ISO 27001 and COBIT are paid and excluded
+      (05_RAG_Kriterienanalyse.md; sources made concrete 2026-09-30).
+  - criterion_id: C05
+    name: Clinical stakeholder engagement & buy-in – Concrete approach to involving physic
+    max_points: 4.0
+    rag_relevant: false
+    reference_source: n/a
+    rationale: Clinical stakeholder engagement & buy-in -- a synthesis criterion (listed as not RAG-supported
+      in 05_RAG_Kriterienanalyse.md).
+  - criterion_id: C06
+    name: Required structure & length – Executive Summary, Governance Enhancements, Conclu
+    max_points: 3.0
+    rag_relevant: false
+    reference_source: n/a
+    rationale: Required structure & length -- a structure criterion (listed as not RAG-supported in 05_RAG_Kriterienanalyse.md).
+  - criterion_id: C07
+    name: Clear communication & logical organisation – Coherent flow, professional tone, r
+    max_points: 3.0
+    rag_relevant: false
+    reference_source: n/a
+    rationale: Clear communication & logical organisation -- a clarity criterion (listed as not RAG-supported
+      in 05_RAG_Kriterienanalyse.md).
+  - criterion_id: C08
+    name: Controls mapping completeness – For all three risks, one control per CSF functio
+    max_points: 4.0
+    rag_relevant: true
+    reference_source: NIST CSF 2.0
+    source_types: [nist_csf]
+    rationale: Controls mapping completeness -- needs the CSF function assignment (one control per function
+      per risk) (05_RAG_Kriterienanalyse.md).
+  - criterion_id: C09
+    name: Appropriateness & healthcare relevance of controls – Each control fits its CSF f
+    max_points: 3.0
+    rag_relevant: true
+    reference_source: NIST CSF 2.0 (category descriptions)
+    source_types: [nist_csf]
+    rationale: Appropriateness & healthcare relevance of controls -- needs CSF category descriptions (05_RAG_Kriterienanalyse.md).
+  - criterion_id: C10
+    name: Implementation priority quality – High/Medium/Low assigned across all 12 control
+    max_points: 3.0
+    rag_relevant: false
+    reference_source: n/a
+    rationale: Implementation priority quality -- a reasoning/justification criterion (listed as not RAG-supported
+      in 05_RAG_Kriterienanalyse.md).
+25FS_application-security:
+  term: 25FS
+  lab_label: Application Security
+  rubric_file: rubric/25FS_application-security.json
+  criteria:
+  - criterion_id: C01
+    name: Selects at least five relevant vulnerabilities and maps each to a concrete syste
+    max_points: 8.0
+    rag_relevant: true
+    reference_source: OWASP Top 10
+    source_types: [owasp]
+    rationale: Selects at least five relevant vulnerabilities and maps each to a component (05_RAG_Kriterienanalyse.md).
+  - criterion_id: C02
+    name: Identifies appropriate specific healthcare data at risk for every vulnerability
+    max_points: 12.0
+    rag_relevant: false
+    reference_source: n/a
+    rationale: Identifies healthcare data at risk per vulnerability -- links the vulnerability to the
+      hospital scenario, not to a named standard. Not addressed in 05_RAG_Kriterienanalyse.md; decided
+      2026-09-24.
+  - criterion_id: C03
+    name: Briefly and logically describes patient-care impact for every vulnerability in t
+    max_points: 12.0
+    rag_relevant: false
+    reference_source: n/a
+    rationale: Describes patient-care impact per vulnerability -- same structure as C02, a scenario judgement
+      rather than a standard-bound check. Not addressed in 05_RAG_Kriterienanalyse.md; decided 2026-09-24.
+  - criterion_id: C04
+    name: Provides executive summary with healthcare-risk overview and summary of recommen
+    max_points: 8.0
+    rag_relevant: false
+    reference_source: n/a
+    rationale: Executive summary with healthcare-risk overview -- a synthesis/writing criterion (matches
+      'Executive summary' in the not-RAG-supported list of 05_RAG_Kriterienanalyse.md).
+  - criterion_id: C05
+    name: Healthcare Impact Analysis Depth
+    max_points: 6.0
+    rag_relevant: false
+    reference_source: n/a
+    rationale: Healthcare Impact Analysis Depth -- explicitly noted as contextual, not standard-bound
+      (05_RAG_Kriterienanalyse.md).
+  - criterion_id: C06
+    name: Healthcare-Appropriate Mitigations
+    max_points: 6.0
+    rag_relevant: true
+    reference_source: OWASP mitigation recommendations
+    source_types: [owasp]
+    rationale: Healthcare-Appropriate Mitigations (05_RAG_Kriterienanalyse.md).
+  - criterion_id: C07
+    name: Vulnerability Technical Details
+    max_points: 4.0
+    rag_relevant: true
+    reference_source: CWE entries
+    source_types: [cwe]
+    rationale: Vulnerability Technical Details (05_RAG_Kriterienanalyse.md).
+  - criterion_id: C08
+    name: Extra vulnerabilities
+    max_points: 2.0
+    rag_relevant: false
+    reference_source: n/a
+    rationale: Extra vulnerabilities -- a bonus/completeness criterion (matches 'Extra vulnerabilities'
+      in the not-RAG-supported list of 05_RAG_Kriterienanalyse.md).
+  - criterion_id: C09
+    name: Component Interconnection Analysis
+    max_points: 2.0
+    rag_relevant: false
+    reference_source: n/a
+    rationale: Component Interconnection Analysis -- a synthesis criterion (matches the not-RAG-supported
+      list of 05_RAG_Kriterienanalyse.md).
+26FS_application-security:
+  term: 26FS
+  lab_label: Application Security
+  rubric_file: rubric/26FS_application-security.json
+  criteria:
+  - criterion_id: C01
+    name: Executive Snapshot – concise intro summarising what could go wrong clinically an
+    max_points: 5.0
+    rag_relevant: false
+    reference_source: n/a
+    rationale: Executive Snapshot -- a synthesis/writing criterion (matches 'Executive summary' in the
+      not-RAG-supported list of 05_RAG_Kriterienanalyse.md).
+  - criterion_id: C02
+    name: 'Attack preconditions & CIA impact (both CVEs): realistic preconditions (internet'
+    max_points: 12.0
+    rag_relevant: true
+    reference_source: NVD entries of the six listed CVEs (two per submission)
+    source_types: [nvd]
+    rationale: Attack preconditions & CIA impact for both CVEs (05_RAG_Kriterienanalyse.md).
+  - criterion_id: C03
+    name: Healthcare-specific impact analysis (both CVEs) – patient-safety AND operational
+    max_points: 12.0
+    rag_relevant: true
+    reference_source: NVD entries of the six listed CVEs (two per submission)
+    source_types: [nvd]
+    rationale: Healthcare-specific impact analysis, both CVEs -- unlike its 25FS counterparts, this explicitly
+      names the two CVEs, so the clinical-impact judgement depends on knowing what the CVE technically
+      does. Not addressed in 05_RAG_Kriterienanalyse.md; decided 2026-09-24.
+  - criterion_id: C04
+    name: 'Two attack-to-harm chains (one per CVE) – realistic, technically coherent chain:'
+    max_points: 12.0
+    rag_relevant: true
+    reference_source: CVE details, CWE chain
+    source_types: [nvd, cwe]
+    rationale: Two attack-to-harm chains, one per CVE (05_RAG_Kriterienanalyse.md).
+  - criterion_id: C05
+    name: Prioritised mitigation plan – fast (next 48h) and durable (30–90 days, if applic
+    max_points: 7.0
+    rag_relevant: true
+    reference_source: NVD entries and vendor advisories of the six listed CVEs
+    source_types: [nvd, advisory]
+    rationale: Prioritised mitigation plan -- the task states that CVEs usually include mitigation descriptions,
+      so whether the fast and durable actions are correct depends on the vendor's fix; the prioritisation
+      itself remains an operational judgement. Not addressed in 05_RAG_Kriterienanalyse.md; decided
+      2026-09-24, source revised 2026-09-30.
+  - criterion_id: C06
+    name: Clarity, structure & consistency – report is concise, readable, internally consi
+    max_points: 2.0
+    rag_relevant: false
+    reference_source: n/a
+    rationale: Clarity, structure & consistency -- a structure/clarity criterion (matches 'Clarity/structure'
+      in the not-RAG-supported list of 05_RAG_Kriterienanalyse.md).
+  - criterion_id: C07
+    name: Vulnerability overview – clear description of the chosen vulnerability and its r
+    max_points: 2.0
+    rag_relevant: true
+    reference_source: OWASP Top 10, CWE entries
+    source_types: [owasp, cwe]
+    rationale: Vulnerability overview -- Part B exploits a vulnerability in OWASP Juice Shop or DVWA, not
+      one of the assigned CVEs, so the reference is the OWASP category and its CWE entry
+      (05_RAG_Kriterienanalyse.md; source corrected 2026-09-30).
+  - criterion_id: C08
+    name: Evidence-backed exploitation – step-by-step methodology with tools/techniques an
+    max_points: 4.0
+    rag_relevant: false
+    reference_source: n/a
+    rationale: Evidence-backed exploitation -- scores the documented steps and screenshots of what the
+      student actually did, not agreement with an external reference; Part B concerns OWASP Juice Shop
+      or DVWA, not a CVE. Reverses 05_RAG_Kriterienanalyse.md (2026-09-30).
+  - criterion_id: C09
+    name: Healthcare translation – concrete explanation of how the exploited weakness coul
+    max_points: 2.0
+    rag_relevant: false
+    reference_source: n/a
+    rationale: Healthcare translation -- same translation task as 25FS C02/C03, kept not-relevant for
+      consistency with those. Not addressed in 05_RAG_Kriterienanalyse.md; decided 2026-09-24.
+  - criterion_id: C10
+    name: Actionable remediation – mitigations that directly address the exploited weaknes
+    max_points: 2.0
+    rag_relevant: true
+    reference_source: OWASP Top 10 (prevention guidance)
+    source_types: [owasp]
+    rationale: Actionable remediation -- Part B concerns OWASP Juice Shop or DVWA, so the matching guidance
+      is OWASP prevention guidance rather than vendor advisories (05_RAG_Kriterienanalyse.md; source
+      corrected 2026-09-30).

@@ -1,0 +1,88 @@
+{
+  "rubric_id": "26FS_incident-response",
+  "title": "Incident Response (26FS)",
+  "term": "26FS",
+  "lab_id": "04-incident-response",
+  "lab_label": "Incident Response",
+  "total_points": 60.0,
+  "criteria": [
+    {
+      "criterion_id": "C01",
+      "name": "Identifies 3–5 key first-response roles and shows a short escalation chain",
+      "description": "Roles & Escalation – Identifies 3–5 key first-response roles (e.g. physician, practice manager, IT/security support, external provider) and shows a short escalation chain: who informs whom, and who approves major containment decisions.\n10 pts: 3–5 roles + clear escalation chain incl. approval authority\n6 pts: roles present but escalation/approval path vague or incomplete\n3 pts: fewer than 3 roles or no escalation chain",
+      "max_points": 10.0,
+      "level_descriptors": {
+        "10": "3–5 roles + clear escalation chain incl. approval authority",
+        "6": "roles present but escalation/approval path vague or incomplete",
+        "3": "fewer than 3 roles or no escalation chain"
+      }
+    },
+    {
+      "criterion_id": "C02",
+      "name": "Prioritized First-Day Response Plan – Lists 5–7 concrete actions in the order taken, each stating when, who (owner), and why.",
+      "description": "Prioritized First-Day Response Plan – Lists 5–7 concrete actions in the order taken, each stating when, who (owner), and why.\n16 pts: 5–7 actions, sensibly prioritized, all three attributes present per action\n10 pts: actions present but some missing when/who/why, or ordering not risk-based\n5 pts: < 5 actions or attributes largely absent",
+      "max_points": 16.0,
+      "level_descriptors": {
+        "16": "5–7 actions, sensibly prioritized, all three attributes present per action",
+        "10": "actions present but some missing when/who/why, or ordering not risk-based",
+        "5": "< 5 actions or attributes largely absent"
+      }
+    },
+    {
+      "criterion_id": "C03",
+      "name": "Plan supported by at least one relevant reference lens, correctly applied to the plan",
+      "description": "Short Rationale – Plan supported by at least one relevant reference lens (NIST SP 800-61r3, HIPAA §164.308/§164.312, or the Data Theft Playbook as supplementary material), correctly applied to the plan.",
+      "max_points": 8.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C04",
+      "name": "One Follow-Up Item – Names one important post-containment artifact or follow-up activity",
+      "description": "One Follow-Up Item – Names one important post-containment artifact or follow-up activity (e.g. evidence log, internal notification draft, lessons-learned note).",
+      "max_points": 6.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C05",
+      "requires_image_analysis": true,
+      "name": "Detection with Wazuh – architecture – Practice-specific sketch: which endpoints run Wazuh agents, what logs are collected, how, and why.",
+      "description": "Detection with Wazuh – architecture – Practice-specific sketch: which endpoints run Wazuh agents, what logs are collected, how, and why.",
+      "max_points": 4.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C06",
+      "name": "Detection with Wazuh – existing rules – Identifies two built-in Wazuh rules / rule groups / detection approaches relevant to the chosen exfiltration path, with what each would and would not detect.",
+      "description": "Detection with Wazuh – existing rules – Identifies two built-in Wazuh rules / rule groups / detection approaches relevant to the chosen exfiltration path, with what each would and would not detect.",
+      "max_points": 4.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C07",
+      "name": "Detection with Wazuh – custom rule – Provides one sample Wazuh rule (valid XML) tailored to the chosen exfiltration path (e.g. large USB copy, unusual archive creation, suspicious outbound HTTP/S transfer).",
+      "description": "Detection with Wazuh – custom rule – Provides one sample Wazuh rule (valid XML) tailored to the chosen exfiltration path (e.g. large USB copy, unusual archive creation, suspicious outbound HTTP/S transfer).",
+      "max_points": 2.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C08",
+      "name": "Containment Strategy – Designs one semi-automated containment workflow: defines the trigger (evidence/threshold/context), splits automatic vs. human-decision steps with justification (patient safety, continuity of care, false-positive risk, evidence preservation), and specifies who must approve/be informed.",
+      "description": "Containment Strategy – Designs one semi-automated containment workflow: defines the trigger (evidence/threshold/context), splits automatic vs. human-decision steps with justification (patient safety, continuity of care, false-positive risk, evidence preservation), and specifies who must approve/be informed.\n6 pts: trigger + auto/human split + justification + approver all present and coherent\n3 pts: workflow present but trigger, split, or justification incomplete",
+      "max_points": 6.0,
+      "level_descriptors": {
+        "6": "trigger + auto/human split + justification + approver all present and coherent",
+        "3": "workflow present but trigger, split, or justification incomplete"
+      }
+    },
+    {
+      "criterion_id": "C09",
+      "name": "Reflection & Improvements – Critically assesses gaps/risks/challenges for a small practice and proposes at least two enhancements to strengthen detection, decision-making, or response.",
+      "description": "Reflection & Improvements – Critically assesses gaps/risks/challenges for a small practice and proposes at least two enhancements to strengthen detection, decision-making, or response.\n4 pts: thoughtful gap analysis + ≥2 concrete enhancements\n2 pts: gaps noted or only one enhancement",
+      "max_points": 4.0,
+      "level_descriptors": {
+        "4": "thoughtful gap analysis + ≥2 concrete enhancements",
+        "2": "gaps noted or only one enhancement"
+      }
+    }
+  ]
+}

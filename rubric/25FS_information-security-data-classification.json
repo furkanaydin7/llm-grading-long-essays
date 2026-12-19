@@ -1,0 +1,78 @@
+{
+  "rubric_id": "25FS_information-security-data-classification",
+  "title": "Information Security / Data Classification (25FS)",
+  "term": "25FS",
+  "lab_id": "01-information-security",
+  "lab_label": "Information Security / Data Classification",
+  "total_points": 60.0,
+  "criteria": [
+    {
+      "criterion_id": "C01",
+      "name": "Inventory includes ≥6 data types from ≥2 domains (clinical + administrative)",
+      "description": "Inventory includes ≥6 data types from ≥2 domains (clinical + administrative)",
+      "max_points": 10.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C02",
+      "name": "Each data type correctly classified using 5-level framework",
+      "description": "Each data type correctly classified using 5-level framework",
+      "max_points": 15.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C03",
+      "name": "Each classification includes justification that demonstrates understanding of the task",
+      "description": "Each classification includes justification that demonstrates understanding of the task",
+      "max_points": 15.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C04",
+      "name": "Multi-factor analysis",
+      "description": "Multi-factor analysis:\n6 pts: Clear evidence of considering multiple risk dimensions (legal, privacy, operational, etc.) in at least 2 complex cases with sophisticated reasoning\n4 pts: Shows multi-factor awareness in at least 1 complex case with solid reasoning\n2 pts: Attempts multi-factor analysis but reasoning is superficial or forced",
+      "max_points": 6.0,
+      "level_descriptors": {
+        "6": "Clear evidence of considering multiple risk dimensions (legal, privacy, operational, etc.) in at least 2 complex cases with sophisticated reasoning",
+        "4": "Shows multi-factor awareness in at least 1 complex case with solid reasoning",
+        "2": "Attempts multi-factor analysis but reasoning is superficial or forced"
+      }
+    },
+    {
+      "criterion_id": "C05",
+      "name": "Edge case recognition",
+      "description": "Edge case recognition: Identifies at least one ambiguous/context-dependent classification with explanation",
+      "max_points": 5.0,
+      "level_descriptors": {}
+    },
+    {
+      "criterion_id": "C06",
+      "name": "Depth of understanding",
+      "description": "Depth of understanding: potential harm scenarios or cascading effects are present:\n4 pts: Shows clear understanding of harm analysis with detailed scenarios for genuinely high-risk items (L4-L5 classifications)\n3 pts: Good harm analysis for at least one high-risk item with solid reasoning\n2 pts: Basic understanding of harm potential but lacks detail or sophistication",
+      "max_points": 4.0,
+      "level_descriptors": {
+        "4": "Shows clear understanding of harm analysis with detailed scenarios for genuinely high-risk items (L4-L5 classifications)",
+        "3": "Good harm analysis for at least one high-risk item with solid reasoning",
+        "2": "Basic understanding of harm potential but lacks detail or sophistication"
+      }
+    },
+    {
+      "criterion_id": "C07",
+      "name": "Critical analysis",
+      "description": "Critical Analysis:\n3 pts – Rigorous feasibility critique\n- Multiple implementation hurdles (process, culture, tooling, cost) and at least one system-level constraint (regulatory evolution, interoperability, supply-chain dependency) are rigorously evaluated.\n- Evidence-based mitigations or trade-offs are articulated for every hurdle noted.\n2 pts – Substantial but partial critique\n- At least one concrete implementation hurdle or systemic constraint is examined with plausible rationale.\n- Mitigation ideas are offered, though depth, evidence, or trade-off analysis is limited.\n1 pt – Superficial mention\n- Generic implementation challenges or system issues are referenced without concrete examples or mitigation strategies.",
+      "max_points": 3.0,
+      "level_descriptors": {
+        "3": "Rigorous feasibility critique",
+        "2": "Substantial but partial critique",
+        "1": "Superficial mention"
+      }
+    },
+    {
+      "criterion_id": "C08",
+      "name": "Professional insight",
+      "description": "Professional insight: Additional relevant data types (≥2 beyond minimum) OR connects classification to required controls",
+      "max_points": 2.0,
+      "level_descriptors": {}
+    }
+  ]
+}

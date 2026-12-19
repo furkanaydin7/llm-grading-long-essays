@@ -1,0 +1,90 @@
+# Pilot step 5.3, P4 (docs/pilot_decisions.md): temperature for the main runs.
+# Qwen3.8-27B, the best model of P1, grades the pilot subset of step 5.1
+# (32 submissions, data/pilot_subset.csv) with the single-pass architecture at
+# four temperatures, with ten repetitions each. The model block is that of
+# configs/pilot_p1.yaml except for temperature and max_concurrency. Seeds follow
+# the D8 seed rule and are identical across levels. Evaluated by
+# metrics/pilot_temperature.py.
+experiment_id: pilot_temperature
+description: 'Pilot step 5.3, P4: temperature (Qwen3.8-27B, single-pass, 0 / 0.1 /
+  0.2 / 0.5, ten repetitions)'
+corpus_path: ../data/llm-grading-research-dataset
+rubric_dir: rubric
+min_words: 1000
+subset_csv: data/pilot_subset.csv
+results_dir: results
+repetitions: 10
+parallel_conditions: true
+conditions:
+- condition_id: single_pass_qwen3_8_27b_t000
+  architecture: single_pass
+  model:
+    provider: openai
+    hoster: deepinfra
+    model: Qwen/Qwen3.8-27B
+    quantization: bf16
+    base_url: https://api.deepinfra.com/v1/openai
+    api_key_env: DEEPINFRA_API_KEY
+    temperature: 0.0
+    top_p: 1.0
+    top_k: 0
+    seed: 42
+    max_tokens: 4096
+    max_concurrency: 16
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+- condition_id: single_pass_qwen3_8_27b_t010
+  architecture: single_pass
+  model:
+    provider: openai
+    hoster: deepinfra
+    model: Qwen/Qwen3.8-27B
+    quantization: bf16
+    base_url: https://api.deepinfra.com/v1/openai
+    api_key_env: DEEPINFRA_API_KEY
+    temperature: 0.1
+    top_p: 1.0
+    top_k: 0
+    seed: 42
+    max_tokens: 4096
+    max_concurrency: 16
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+- condition_id: single_pass_qwen3_8_27b_t020
+  architecture: single_pass
+  model:
+    provider: openai
+    hoster: deepinfra
+    model: Qwen/Qwen3.8-27B
+    quantization: bf16
+    base_url: https://api.deepinfra.com/v1/openai
+    api_key_env: DEEPINFRA_API_KEY
+    temperature: 0.2
+    top_p: 1.0
+    top_k: 0
+    seed: 42
+    max_tokens: 4096
+    max_concurrency: 16
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+- condition_id: single_pass_qwen3_8_27b_t050
+  architecture: single_pass
+  model:
+    provider: openai
+    hoster: deepinfra
+    model: Qwen/Qwen3.8-27B
+    quantization: bf16
+    base_url: https://api.deepinfra.com/v1/openai
+    api_key_env: DEEPINFRA_API_KEY
+    temperature: 0.5
+    top_p: 1.0
+    top_k: 0
+    seed: 42
+    max_tokens: 4096
+    max_concurrency: 16
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false

@@ -1,0 +1,128 @@
+# Main runs, master plan step 7.1 (docs/pilot_decisions.md, P1 to P8b).
+# Six conditions: the three architectures without RAG on the full filtered
+# corpus (135 submissions) for each of the three baseline models of P1, and
+# the three architectures with RAG on GRC and Application Security
+# (77 submissions) for Qwen3.8-27B, the best open-weight model of P1 (rule 4).
+# Every value below is fixed by a pilot entry or a design decision:
+#   repetitions 5        P5 (largest k in {3, 4, 5} whose k + 1 repetitions
+#                        fit the remaining budget; step 5.7 of 2026-10-25)
+#   temperature 0.1      P4; top_p 1.0 and top_k 0 as in D8
+#   images, no cap       P2
+#   majority_vote        P6; three criterion-by-criterion agents (D9)
+#   chunk 400/200, top_k 2   P7 (D6, D6d)
+#   max_concurrency 16, parallel_conditions   P8
+#   max_tokens 4096      D8 (max_tokens 4096, recorded 2026-10-25)
+# The model blocks are those of configs/pilot_multi_agent.yaml.
+experiment_id: main
+description: 'Main runs (step 7.1): six conditions, baseline models Qwen3.8-27B,
+  Gemma 4 31B and GPT-5.6 Luna, RAG with Qwen3.8-27B, five repetitions'
+corpus_path: ../data/llm-grading-research-dataset
+rubric_dir: rubric
+min_words: 1000
+results_dir: results
+repetitions: 5
+parallel_conditions: true
+images:
+  enabled: true
+  max_per_call: null
+
+conditions:
+# Baseline conditions, full filtered corpus (135 submissions)
+- condition_id: single_pass_qwen3_8_27b
+  architecture: single_pass
+  model: &qwen
+    provider: openai
+    hoster: deepinfra
+    model: Qwen/Qwen3.8-27B
+    quantization: bf16
+    base_url: https://api.deepinfra.com/v1/openai
+    api_key_env: DEEPINFRA_API_KEY
+    temperature: 0.1
+    top_p: 1.0
+    top_k: 0
+    seed: 42
+    max_tokens: 4096
+    extra_body:
+      chat_template_kwargs:
+        enable_thinking: false
+    max_concurrency: 16
+- condition_id: criterion_by_criterion_qwen3_8_27b
+  architecture: criterion_by_criterion
+  model: *qwen
+- condition_id: multi_agent_qwen3_8_27b
+  architecture: multi_agent
+  model: *qwen
+  multi_agent: &ma
+    n_agents: 3
+    aggregation: majority_vote
+    agent_architecture: criterion_by_criterion
+- condition_id: single_pass_gemma_4_31b
+  architecture: single_pass
+  model: &gemma
+    provider: openai
+    hoster: deepinfra
+    model: google/gemma-4-31B-it
+    quantization: fp8
+    base_url: https://api.deepinfra.com/v1/openai
+    api_key_env: DEEPINFRA_API_KEY
+    temperature: 0.1
+    top_p: 1.0
+    top_k: 0
+    seed: 42
+    max_tokens: 4096
+    max_concurrency: 16
+- condition_id: criterion_by_criterion_gemma_4_31b
+  architecture: criterion_by_criterion
+  model: *gemma
+- condition_id: multi_agent_gemma_4_31b
+  architecture: multi_agent
+  model: *gemma
+  multi_agent: *ma
+- condition_id: single_pass_gpt_5_6_luna
+  architecture: single_pass
+  model: &luna
+    provider: openai
+    hoster: openai
+    model: gpt-5.6-luna
+    quantization: not disclosed
+    api_key_env: OPENAI_API_KEY
+    temperature: 0.1
+    top_p: 1.0
+    top_k: 0
+    seed: 42
+    max_tokens: 4096
+    extra_body:
+      reasoning_effort: none
+    max_concurrency: 16
+- condition_id: criterion_by_criterion_gpt_5_6_luna
+  architecture: criterion_by_criterion
+  model: *luna
+- condition_id: multi_agent_gpt_5_6_luna
+  architecture: multi_agent
+  model: *luna
+  multi_agent: *ma
+# RAG conditions, GRC and Application Security (77 submissions)
+- condition_id: single_pass_rag_qwen3_8_27b
+  architecture: single_pass
+  model: *qwen
+  lab_filter: [GRC, Application Security]
+  rag: &rag
+    enabled: true
+    embedding_model: sentence-transformers/all-MiniLM-L6-v2
+    chunk_size: 400
+    chunk_overlap: 200
+    top_k: 2
+    knowledge_base_paths:
+      GRC: knowledge_base/grc
+      Application Security: knowledge_base/appsec
+- condition_id: criterion_by_criterion_rag_qwen3_8_27b
+  architecture: criterion_by_criterion
+  model: *qwen
+  lab_filter: [GRC, Application Security]
+  rag: *rag
+- condition_id: multi_agent_rag_qwen3_8_27b
+  architecture: multi_agent
+  model: *qwen
+  multi_agent: *ma
+  lab_filter: [GRC, Application Security]
+  rag: *rag
